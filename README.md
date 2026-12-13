@@ -6,7 +6,7 @@ This README provides the instructions required to reproduce and verify the exper
 
 **"A Hospital-Adaptive Longitudinal Heterogeneous Graph Learning Framework for Multi-Center Medication Recommendation"**
 
-Please follow the steps below to execute the proposed AGBM framework.
+Please follow the steps below to execute the proposed HALHGL framework.
 
 ### Step 1: Download the [eICU](https://eicu.mit.edu/) Dataset
 

@@ -25,7 +25,8 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader, ConcatDataset
 from collections import Counter, defaultdict
 from itertools import combinations, product
-
+#from dgl.nn import GATConv
+#from dgl.nn import GATConv
 from dgl.nn import GATv2Conv
 
 from collections import defaultdict
@@ -52,6 +53,17 @@ from PIL import Image, ImageDraw, ImageFont
 # Config / Hyperparameters
 # ---------------------------
 SEEDS = [42, 43, 44, 45, 46]
+#SEEDS = [42, 43]
+#SEEDS = [42]
+# Edit this list to add/remove hospitals; code will infer count automatically.
+#HOSPITAL_IDS = [92, 140, 143, 79, 110, 141, 122, 167, 199, 215, 220]
+#HOSPITAL_IDS = [79, 141, 142, 143, 144, 146, 148, 154, 157, 165, 167, 183, 184, 197]
+
+#HOSPITAL_IDS = [92, 79, 122]
+#HOSPITAL_IDS = [92, 199]
+#HOSPITAL_IDS = [92]
+
+#HOSPITAL_IDS = [79, 141, 142, 143, 144, 146, 148, 154, 157, 165, 167, 183, 184, 197, 198, 199, 202, 206, 208, 215, 217, 224, 92, 199]
 
 
 
@@ -69,25 +81,31 @@ VOCAB_PKL = os.path.join(DATA_DIR, 'vocab.raw.pkl')
 # Model hyperparams
 
 NODE_EMB_DIM = 300
+#NODE_EMB_DIM = 512
+#NODE_EMB_DIM = 384
 
-
+#GAT_HIDDEN = 384
 GAT_HIDDEN = 300
+#GAT_HIDDEN = 512
+#GAT_HIDDEN = 768
 
 
-
-GAT_HEADS = 4
-
+#GAT_HEADS = 2
+GAT_HEADS = 2
+#GAT_HEADS = 12
 
 
 TRANS_LAYERS = 2
-GAT_LAYERS = 3
+GAT_LAYERS = 2
+#GAT_LAYERS = 3
+#GAT_LAYERS = 8
 
-
+#DROPOUT = 0.1
 DROPOUT = 0.1
 
 
-
-NUM_EDGE_TYPES = 47
+#NUM_EDGE_TYPES = 9
+NUM_EDGE_TYPES = 48
 #NUM_EDGE_TYPES = 6
 #NUM_EDGE_TYPES = 5
 #(do not change NUM_EDGE_TYPES, its how many edge type your Patient Graph Creation create)
@@ -145,7 +163,6 @@ ICD10_VOCAB_SIZE = None
 #hosp_vocab_size
 HOSP_VOCAB_SIZE = None
 ####################
-
 
 
 
@@ -8295,6 +8312,9 @@ def main():
         
         
 
+        
+        
+        
         # ------------------------------------------------------
         # STEP 7: TRAINING (2 phases)
         # ------------------------------------------------------
